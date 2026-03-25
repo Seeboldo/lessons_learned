@@ -1,0 +1,30 @@
+"""
+Ein Decorator in Python ist im Grunde eine Funktion, die eine andere Funktion „einwickelt“ 
+(wrappt), um deren Verhalten zu erweitern oder zu ändern, ohne den ursprünglichen Code der 
+Funktion direkt zu bearbeiten.
+
+Stell es dir wie eine Geschenkverpackung vor: Das Geschenk bleibt im Inneren gleich, aber
+das Äußere (die Schleife oder das Papier) fügt etwas hinzu.
+
+Die Kurzfakten:
+     Syntax: 
+     Der Decorator wird mit einem @-Symbol direkt über einer Funktionsdefinition platziert.
+     Funktionsweise: 
+          Er nimmt eine Funktion als Argument entgegen, fügt eine Logik hinzu (vorher 
+          oder nachher) und gibt eine neue Funktion zurück.
+     Häufige Use-Cases: 
+          Logging, Berechtigungsprüfungen (Authentifizierung), Zeitmessung oder Caching.
+"""
+
+def mein_decorator(funktion):
+    def wrapper():
+        print("Vor dem Aufruf der Funktion.")
+        funktion()
+        print("Nach dem Aufruf der Funktion.")
+    return wrapper
+
+@mein_decorator
+def sag_hallo():
+    print("Hallo!")
+
+sag_hallo()
